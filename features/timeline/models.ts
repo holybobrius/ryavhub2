@@ -1,4 +1,4 @@
-import { User } from "../users/models";
+import { User } from "../auth/models";
 
 export interface TimelineItem {
   id: number;

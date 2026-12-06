@@ -8,59 +8,66 @@ import {
   SaveStatisticsFile,
   saveStatisticsFileSchema,
 } from "../model/saveStatisticsFileSchema";
-import { User } from "@/features/auth/models";
 import { validateSession } from "@/shared/model/validateSession";
 import { cookies } from "next/headers";
 
 interface Props {
   body: SaveStatisticsFile;
-  users: User[];
   saveId: number;
 }
 
-export const addSaveStatistics = async ({ body, users, saveId }: Props) => {
+export const addSaveStatistics = async ({ body, saveId }: Props) => {
   const sessionId = (await cookies()).get("sessionId")?.value;
 
   const parsed = saveStatisticsFileSchema.safeParse(body);
   if (!parsed.success) return { ok: false, error: "invalid" };
 
-  const awardRows = parsed.data.awards.map((award) => {
-    const userId = users.find(
-      (user) => user.mc_name === award.leader?.nick,
-    )?.id;
-
-    if (!userId) return null;
-
-    return {
-      gamesave_id: saveId,
-      award_key: award.key,
-      value: award.leader?.value ?? 0,
-      user_id: BigInt(userId),
-    };
-  });
-
-  const playTimeRows = parsed.data.time.players.map((item) => {
-    const userId = users.find((user) => user.mc_name === item.nick)?.id;
-
-    if (!userId) return null;
-
-    return {
-      gamesave_id: saveId,
-      user_id: BigInt(userId),
-      minutes: item.minutes ?? 0,
-    };
-  });
-
-  const commonAwardRows = parsed.data.general.map((award) => {
-    return {
-      gamesave_id: saveId,
-      stat_key: award.key,
-      value: award.value ?? 0,
-    };
-  });
+  let awardRows = [];
+  let playTimeRows = [];
+  let commonAwardRows = [];
 
   try {
     await validateSession(sessionId);
+    const users = await db.users.findMany({
+      select: {
+        id: true,
+        mc_name: true,
+      },
+    });
+    awardRows = parsed.data.awards.map((award) => {
+      const userId = users.find(
+        (user) => user.mc_name === award.leader?.nick,
+      )?.id;
+
+      if (!userId) return null;
+
+      return {
+        gamesave_id: saveId,
+        award_key: award.key,
+        value: award.leader?.value ?? 0,
+        user_id: BigInt(userId),
+      };
+    });
+
+    playTimeRows = parsed.data.time.players.map((item) => {
+      const userId = users.find((user) => user.mc_name === item.nick)?.id;
+
+      if (!userId) return null;
+
+      return {
+        gamesave_id: saveId,
+        user_id: BigInt(userId),
+        minutes: item.minutes ?? 0,
+      };
+    });
+
+    commonAwardRows = parsed.data.general.map((award) => {
+      return {
+        gamesave_id: saveId,
+        stat_key: award.key,
+        value: award.value ?? 0,
+      };
+    });
     await db.$transaction([
       db.gamesave_awards.deleteMany({ where: { gamesave_id: saveId } }),
       db.gamesave_awards.createMany({

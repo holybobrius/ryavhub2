@@ -1,23 +1,22 @@
 import { getSaveAwardInfo } from "@/features/saves/getSaveAwardInfo";
 import { SaveUserAwardItem } from "@/features/saves/model/models";
-import { getUserById } from "@/features/users/getUsersList";
 import { Divider } from "@/shared/ui/Divider";
 import { Typography } from "@/shared/ui/Typography";
 import { FC } from "react";
 import { Avatar } from "@/shared/ui/Avatar";
 import { AwardIcon } from "@/shared/ui/AwardIcon/AwardIcon";
+import { getMCAvatarUrl } from "@/shared/lib/avatars";
 
 interface SaveUserAwardCardProps {
   awardKey: string;
   item: SaveUserAwardItem | null;
 }
 
-export const SaveUserAwardCard: FC<SaveUserAwardCardProps> = async ({
+export const SaveUserAwardCard: FC<SaveUserAwardCardProps> = ({
   item,
   awardKey,
 }) => {
   const awardInfo = getSaveAwardInfo(awardKey);
-  const userInfo = item ? await getUserById(item.userId) : null;
 
   const isEmpty = !item;
 
@@ -39,7 +38,7 @@ export const SaveUserAwardCard: FC<SaveUserAwardCardProps> = async ({
           <div className="flex flex-col">
             <Typography.Body
               size="md"
-              className="text-nomination-card-category-color group-data-empty:text-category-color-empty"
+              className="text-nomination-card-category-color group-data-empty:nomination-card-category-color-empty"
             >
               Номинация
             </Typography.Body>
@@ -60,14 +59,18 @@ export const SaveUserAwardCard: FC<SaveUserAwardCardProps> = async ({
       </div>
       <Divider />
       <div className="flex items-center justify-between mt-space-md">
-        {userInfo ? (
+        {item?.userId ? (
           <div className="flex gap-8">
-            <Avatar size={20} shape="square" src={userInfo.avatarUrl} />
+            <Avatar
+              size={20}
+              shape="square"
+              src={getMCAvatarUrl(item.userMcUuid)}
+            />
             <Typography.Body
               size="md"
               className="text-nomination-card-nick-color font-medium"
             >
-              {userInfo.name}
+              {item.userName}
             </Typography.Body>
           </div>
         ) : (

@@ -199,8 +199,8 @@ export const ModalFooter = ({
         variant="outlined"
         tone="tertiary"
         onClick={onCancel}
-        disabled={pending}
         {...cancelButtonProps}
+        disabled={pending}
       >
         {cancelText}
       </Button>
@@ -209,8 +209,8 @@ export const ModalFooter = ({
           variant="filled"
           tone="secondary"
           onClick={onOk}
-          disabled={pending}
           {...okButtonProps}
+          disabled={pending || okButtonProps?.disabled}
         >
           {okText}
         </Button>

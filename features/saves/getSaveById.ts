@@ -26,6 +26,8 @@ export const getSaveById = async (id: string): Promise<Save | null> => {
             awardKey: award.award_key as AwardKey,
             value: award.value,
             userId: Number(award.user_id),
+            userName: award.users.name,
+            userMcUuid: award.users.mc_uuid,
             saveId: save.id,
           })),
           playTime: save.gamesave_playtime.map((playTime) => ({

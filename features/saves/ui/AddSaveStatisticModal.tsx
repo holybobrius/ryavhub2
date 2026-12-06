@@ -7,7 +7,6 @@ import { useRef, useState } from "react";
 import { parseStatisticsFile } from "../lib/parseStatisticsFile";
 import { SaveStatisticsFile } from "../model/saveStatisticsFileSchema";
 import { addSaveStatistics } from "../actions/addSaveStatistics";
-import { User } from "@/features/auth/models";
 
 type FileState =
   | { status: "idle" }
@@ -16,12 +15,10 @@ type FileState =
   | { status: "valid"; file: File; data: SaveStatisticsFile };
 
 interface AddSaveStatisticModalProps {
-  users: User[];
   saveId: number;
 }
 
 export const AddSaveStatisticModal = ({
-  users,
   saveId,
 }: AddSaveStatisticModalProps) => {
   const { open, close } = useSaveStatisticModal();
@@ -29,9 +26,16 @@ export const AddSaveStatisticModal = ({
 
   const uploadedFileRef = useRef<File | null>(null);
 
-  const handleOk = () => {
-    if (state.status !== "valid") return;
-    addSaveStatistics({ body: state.data, users, saveId });
+  const handleOk = async () => {
+    if (state.status !== "valid") return false;
+    const res = await addSaveStatistics({ body: state.data, saveId });
+    if (!res.ok) return false;
+  };
+
+  const handleClose = () => {
+    setState({ status: "idle" });
+    uploadedFileRef.current = null;
+    close();
   };
 
   const handleFilesChange = async (files: File[]) => {
@@ -60,7 +64,7 @@ export const AddSaveStatisticModal = ({
       title="Импорт статистики"
       subtitle="Выберите JSON-файл для импорта. Данные будут добавлены к текущему сейву. Пример структуры можно посмотреть тут."
       open={open}
-      onClose={close}
+      onClose={handleClose}
       onOk={handleOk}
       okText="Продолжить"
       okButtonProps={{ disabled: state.status !== "valid" }}

@@ -57,6 +57,8 @@ export type SaveUserAwardItem = {
   awardKey: AwardKey;
   value: number;
   userId: number;
+  userName: string;
+  userMcUuid: string;
   saveId: number;
 };
 

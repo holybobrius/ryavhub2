@@ -8,12 +8,10 @@ import { Carousel } from "@/shared/ui/Carousel/Carousel";
 import { SavePageStatistics } from "../components/SavePageStatistics/SavePageStatistics";
 import { SaveStatisticModalProvider } from "@/features/saves/lib/SaveStatisticModalProvider";
 import { AddSaveStatisticModal } from "@/features/saves/ui/AddSaveStatisticModal";
-import { getUsersList } from "@/features/users/getUsersList";
 
 export default async function SavePage({ params }: PageProps<"/saves/[id]">) {
   const { id } = await params;
   const save = await getSaveById(id);
-  const users = await getUsersList();
 
   if (!save) {
     return notFound();
@@ -103,7 +101,7 @@ export default async function SavePage({ params }: PageProps<"/saves/[id]">) {
           )}
         </section>
         <SavePageStatistics save={save} />
-        <AddSaveStatisticModal users={users} saveId={save.id} />
+        <AddSaveStatisticModal saveId={save.id} />
       </div>
     </SaveStatisticModalProvider>
   );
