@@ -19,6 +19,7 @@ export const getTimelineItems = async (): Promise<TimelineItem[]> => {
           id: Number(p.user_id),
           name: users.find((u) => u.id === p.user_id)?.name || "",
           avatarUrl: "",
+          gauntlet: false,
         })),
       description: n.description ?? undefined,
     };

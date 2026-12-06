@@ -8,6 +8,12 @@ import "./upload.css";
 
 export type UploadFileType = "files" | "images";
 
+export interface UploadItemState {
+  success?: boolean;
+  error?: string;
+  progress?: number;
+}
+
 export interface UploadProps {
   fileType?: UploadFileType;
   heading?: ReactNode;
@@ -19,6 +25,8 @@ export interface UploadProps {
   error?: string;
   onFilesChange?: (files: File[]) => void;
   className?: string;
+  getItemState?: (file: File) => UploadItemState | undefined;
+  maxCount?: number;
 }
 
 interface UploadItem {
@@ -60,6 +68,8 @@ export const Upload = ({
   error,
   onFilesChange,
   className,
+  getItemState,
+  maxCount,
 }: UploadProps) => {
   const isImages = fileType === "images";
   const inputRef = useRef<HTMLInputElement>(null);
@@ -80,6 +90,8 @@ export const Upload = ({
       itemsRef.current.forEach((it) => it.url && URL.revokeObjectURL(it.url));
     };
   }, []);
+
+  const isFull = maxCount != null && items.length >= maxCount;
 
   const commit = (next: UploadItem[]) => {
     setItems(next);
@@ -113,7 +125,8 @@ export const Upload = ({
         url: isImages ? URL.createObjectURL(file) : undefined,
       }));
 
-    commit(multiple ? [...base, ...fresh] : fresh.slice(0, 1));
+    const next = multiple ? [...base, ...fresh] : fresh.slice(0, 1);
+    commit(maxCount != null ? next.slice(0, maxCount) : next);
   };
 
   const removeFile = (index: number) => {
@@ -156,23 +169,27 @@ export const Upload = ({
         disabled={disabled}
         onChange={(e) => handleFiles(e.target.files)}
       />
-      <button
-        type="button"
-        className="upload__zone"
-        disabled={disabled}
-        onClick={() => inputRef.current?.click()}
-        onDragOver={onDragOver}
-        onDragEnter={onDragOver}
-        onDragLeave={onDragLeave}
-        onDrop={onDrop}
-      >
-        <span className="upload__icon">
-          <UploadIcon />
-        </span>
-        <span className="upload__heading">{heading}</span>
-        <span className="upload__desc">{description}</span>
-        {displayError && <span className="upload__error">{displayError}</span>}
-      </button>
+      {!isFull && (
+        <button
+          type="button"
+          className="upload__zone"
+          disabled={disabled}
+          onClick={() => inputRef.current?.click()}
+          onDragOver={onDragOver}
+          onDragEnter={onDragOver}
+          onDragLeave={onDragLeave}
+          onDrop={onDrop}
+        >
+          <span className="upload__icon">
+            <UploadIcon />
+          </span>
+          <span className="upload__heading">{heading}</span>
+          <span className="upload__desc">{description}</span>
+          {displayError && (
+            <span className="upload__error">{displayError}</span>
+          )}
+        </button>
+      )}
 
       {items.length > 0 &&
         (isImages ? (
@@ -194,6 +211,7 @@ export const Upload = ({
                 <FileItem
                   name={it.file.name}
                   size={it.file.size}
+                  {...getItemState?.(it.file)}
                   onRemove={disabled ? undefined : () => removeFile(i)}
                 />
               </li>

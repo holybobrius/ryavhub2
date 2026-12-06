@@ -20,6 +20,7 @@ import {
   suCalendar01,
   suDownload,
   suImage03,
+  suSmileySad,
 } from "stratis-ui-icons";
 import { makeIcon } from "./makeIcon";
 
@@ -46,5 +47,6 @@ export const IconMessageCircle = makeIcon(suMessageCircle.data);
 export const IconDownload = makeIcon(suDownload.data);
 export const IconCalendar = makeIcon(suCalendar01.data);
 export const IconImage = makeIcon(suImage03.data);
+export const IconSmileySad = makeIcon(suSmileySad.data);
 export { Icon, type IconProps } from "../Icon/Icon";
 export { makeIcon, type IconComponentProps } from "./makeIcon";

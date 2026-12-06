@@ -5,7 +5,7 @@ import { Modal } from "@/shared/ui/Modal";
 import { Select } from "@/shared/ui/Select";
 import { FC } from "react";
 import { useQuoteModal } from "../../lib/providers/QuoteModalProvider";
-import { User } from "@/features/users/models";
+import { User } from "@/features/auth/models";
 import { Avatar } from "@/shared/ui/Avatar";
 import { Controller, useFormState } from "react-hook-form";
 import { addQuote } from "../../actions/addQuote";
