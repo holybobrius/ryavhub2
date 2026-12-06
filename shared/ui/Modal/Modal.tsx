@@ -3,7 +3,7 @@
 import * as Ariakit from "@ariakit/react";
 import { useState, type ReactNode } from "react";
 import { Button } from "../Button";
-import type { ButtonSize } from "../Button";
+import type { ButtonProps, ButtonSize } from "../Button";
 import { Typography } from "../Typography";
 import type { HeadingSize } from "../Typography";
 import { IconClose } from "../icons";
@@ -36,6 +36,8 @@ export interface ModalProps {
   dismissible?: boolean;
   children?: ReactNode;
   className?: string;
+  okButtonProps?: ButtonProps;
+  cancelButtonProps?: ButtonProps;
 }
 
 export const Modal = ({
@@ -51,6 +53,8 @@ export const Modal = ({
   dismissible = true,
   children,
   className,
+  okButtonProps,
+  cancelButtonProps,
 }: ModalProps) => {
   const [pending, setPending] = useState(false);
 
@@ -111,6 +115,8 @@ export const Modal = ({
           onClose();
         }}
         pending={pending}
+        okButtonProps={okButtonProps}
+        cancelButtonProps={cancelButtonProps}
       />
     </Ariakit.Dialog>
   );
@@ -173,6 +179,8 @@ interface ModalFooterProps {
   onOk?: () => void | Promise<boolean | void>;
   onCancel: () => void;
   pending: boolean;
+  okButtonProps?: ButtonProps;
+  cancelButtonProps?: ButtonProps;
 }
 
 export const ModalFooter = ({
@@ -182,6 +190,8 @@ export const ModalFooter = ({
   onOk,
   onCancel,
   pending,
+  okButtonProps,
+  cancelButtonProps,
 }: ModalFooterProps) => {
   return (
     <div className="modal__footer" data-size={size}>
@@ -190,6 +200,7 @@ export const ModalFooter = ({
         tone="tertiary"
         onClick={onCancel}
         disabled={pending}
+        {...cancelButtonProps}
       >
         {cancelText}
       </Button>
@@ -199,6 +210,7 @@ export const ModalFooter = ({
           tone="secondary"
           onClick={onOk}
           disabled={pending}
+          {...okButtonProps}
         >
           {okText}
         </Button>
