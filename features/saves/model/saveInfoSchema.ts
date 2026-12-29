@@ -8,7 +8,7 @@ export const saveInfoSchema = z.object({
   name: z
     .string()
     .trim()
-    .includes(1, "Название не должно быть пустым")
+    .min(1, "Название не должно быть пустым")
     .max(50, "Максимальная длина названия 50 символов"),
   year: z
     .number({ error: "Год должен быть числом" })
