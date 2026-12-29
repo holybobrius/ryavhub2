@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Button } from "../Button";
 import { IconChevronLeft, IconChevronRight, IconEdit02 } from "../icons";
+import { Typography } from "../Typography";
 
 type CarouselItem = {
   src: string;
@@ -37,19 +38,19 @@ export const Carousel = ({ items }: CarouselProps) => {
 
   return (
     <div className="relative">
-      <div ref={viewportRef} className="overflow-hidden">
+      <div ref={viewportRef} className="overflow-hidden rounded-sm">
         <div className="flex">
           {items.map((item) => (
             <div
               key={item.src}
-              className="relative aspect-1800/977 min-w-0 shrink-0 grow-0 basis-full"
+              className="relative w-full h-[88vh] min-w-0 shrink-0 grow-0 basis-full"
             >
               <Image
                 src={item.src}
                 alt={item.description || ""}
                 fill
                 sizes="100vw"
-                className="object-cover"
+                className="object-cover rounded-sm"
               />
             </div>
           ))}
@@ -71,14 +72,26 @@ export const Carousel = ({ items }: CarouselProps) => {
         className="absolute right-space-xl top-1/2 -translate-y-1/2"
       ></Button>
 
-      <span className="absolute bottom-space-xl right-space-xl text-body-sm text-secondary">
-        {pad(index + 1)} / {pad(total)}
-      </span>
+      <Typography.Heading
+        size="sm"
+        className="absolute bottom-space-xl right-space-xl text-body-sm text-secondary"
+      >
+        {pad(index + 1)}
+        <span className="text-carousel-progress-counter-muted-color">
+          {" "}
+          / {pad(total)}
+        </span>
+      </Typography.Heading>
 
       <div
-        className="absolute bottom-0 left-0 h-2 transition-[width]"
-        style={{ width: `${((index + 1) / total) * 100}%` }}
-      />
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-carousel-track bg-carousel-progress-track-color"
+      >
+        <div
+          className="h-full bg-carousel-progress-fill-color transition-[width] duration-300"
+          style={{ width: `${((index + 1) / total) * 100}%` }}
+        />
+      </div>
 
       {current.description && (
         <Tooltip content={current.description}>
