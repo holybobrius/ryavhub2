@@ -15,8 +15,6 @@ export default async function SavePage({ params }: PageProps<"/saves/[id]">) {
     return notFound();
   }
 
-  console.log(save);
-
   return (
     <SaveStatisticModalProvider>
       <div>
