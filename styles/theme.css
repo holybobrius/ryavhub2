@@ -96,6 +96,8 @@
   --border-width-quote-card: var(--ryav-quote-card-border-width);
   --border-width-sidebar-card: var(--ryav-sidebar-card-border-width);
   --border-width-leaderboard-card: var(--ryav-leaderboard-card-border-width);
+
+  --spacing-carousel-track: var(--ryav-carousel-progress-track-height);
 }
 
 /* Несколько размеров одного рода на элементе (padding X+Y, или gap и padding)
