@@ -54,6 +54,11 @@ const LEGACY_CUSTOM: Record<string, string> = {
 const NON_BLOCK =
   /(pickaxe|shovel|_sword|_axe|_hoe|fishing_rod|^bow$|crossbow|trident|shield|bucket|flint_and_steel|shears|on_a_stick|ender_pearl|ender_eye|potion|bottle|book|_boat|minecart|spawn_egg|cooked_|bread|baked_potato|^potato$|^carrot$|apple|melon_slice|beef|porkchop|mutton|chicken|rabbit|^cod$|^salmon$|tropical_fish|pufferfish|rotten_flesh|spider_eye|chorus_fruit|dried_kelp$|cookie|pie|stew|soup|^egg$|snowball|firework|bone_meal|^string$|painting|item_frame|armor_stand|^wheat_seeds$|lead$|name_tag|elytra|totem)/;
 
+// Same idea for modded items. Tested only against ids with a mod namespace
+// ("create:wrench"), so vanilla worlds are counted by NON_BLOCK alone.
+const MODDED_NON_BLOCK =
+  /(portable_drill|jackhammer|wrench|_wand$|_tool$|toolbox|_knife$|_hatchet$|magicbane|_berry$|_berries$|_seeds$|^tconstruct:(cleaver|sword|mattock|dagger|hand_axe|broad_axe|scythe|kama|excavator|sledge_hammer|vein_hammer|longbow)$)/;
+
 const [worldArg, outArg] = process.argv.slice(2);
 if (!worldArg || !outArg) {
   console.error("usage: extract.ts <worldDir> <out.json>");
@@ -102,7 +107,10 @@ const total = (fn: (p: PlayerStats) => number | undefined) => {
 const sum = (c: Counter) => Object.values(c).reduce((a, b) => a + b, 0);
 const placed = (c: Counter) =>
   Object.entries(c)
-    .filter(([id]) => !NON_BLOCK.test(id))
+    .filter(
+      ([id]) =>
+        !NON_BLOCK.test(id) && !(id.includes(":") && MODDED_NON_BLOCK.test(id)),
+    )
     .reduce((a, [, v]) => a + v, 0);
 const minutes = (p: PlayerStats) =>
   Math.round((p.custom.play_one_minute ?? 0) / 1200);
@@ -266,13 +274,18 @@ function parseLegacy(raw: Record<string, unknown>) {
 
 // Advancements file: { "minecraft:story/mine_stone": { done: true, ... }, "DataVersion": n }.
 // Recipe unlocks are advancements too; they are not achievements, so skip them.
+// Mods do not always keep them under "recipes/" (Supplementaries uses "recipe/",
+// Comforts uses no folder), hence the extra check for the recipe criterion.
 function countAdvancements(file: string): number | null {
   if (!existsSync(file)) return null;
   const data = JSON.parse(readFileSync(file, "utf8")) as Record<
     string,
-    { done?: boolean }
+    { done?: boolean; criteria?: Record<string, string> }
   >;
   return Object.entries(data).filter(
-    ([k, v]) => v?.done && !k.includes("recipes/"),
+    ([k, v]) =>
+      v?.done &&
+      !/recipes?\//.test(k) &&
+      !("has_the_recipe" in (v.criteria ?? {})),
   ).length;
 }
