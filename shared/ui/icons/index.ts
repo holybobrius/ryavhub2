@@ -22,6 +22,7 @@ import {
   suImage03,
   suSmileySad,
   suCameraOff,
+  suLinkExternal,
 } from "stratis-ui-icons";
 import { makeIcon } from "./makeIcon";
 
@@ -50,5 +51,6 @@ export const IconCalendar = makeIcon(suCalendar01.data);
 export const IconImage = makeIcon(suImage03.data);
 export const IconSmileySad = makeIcon(suSmileySad.data);
 export const IconCameraOff = makeIcon(suCameraOff.data);
+export const IconLinkExternal = makeIcon(suLinkExternal.data);
 export { Icon, type IconProps } from "../Icon/Icon";
 export { makeIcon, type IconComponentProps } from "./makeIcon";
