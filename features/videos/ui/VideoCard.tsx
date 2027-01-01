@@ -1,4 +1,5 @@
 "use client";
+import "dayjs/locale/ru";
 
 import { Video } from "../model/model";
 import { Typography } from "@/shared/ui/Typography";
