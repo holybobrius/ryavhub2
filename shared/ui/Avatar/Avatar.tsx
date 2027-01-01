@@ -57,8 +57,15 @@ export const Avatar = ({
 }: AvatarProps) => {
   let content: ReactNode;
   if (src) {
-    // eslint-disable-next-line @next/next/no-img-element
-    content = <img className="avatar__img" src={src} alt={alt} />;
+    content = (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className="avatar__img"
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+      />
+    );
   } else if (icon) {
     content = <span className="avatar__icon">{icon}</span>;
   } else if (children != null && children !== "") {

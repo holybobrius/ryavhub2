@@ -160,6 +160,8 @@ model users {
   timeline_participants           timeline_participants[]
   gamesave_awards                 gamesave_awards[]
   gamesave_playtime               gamesave_playtime[]
+  channels                        channels[]
+  videos                          videos[]
 }
 
 model sessions {
@@ -196,4 +198,24 @@ enum gauntlet_games_claimed_status {
 enum quote_rankings_type {
   Upvote
   Downvote
+}
+
+model channels {
+  id         Int      @id @default(autoincrement())
+  user_id    BigInt
+  youtube_id String   @unique(map: "channels_youtube_id_uindex") @db.VarChar(50)
+  users      users    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "channels_users_id_fk")
+
+  @@index([user_id], map: "channels_users_id_fk")
+}
+
+model videos {
+  id         Int      @id @default(autoincrement())
+  created_by BigInt
+  title      String   @db.VarChar(150)
+  youtube_id String   @unique(map: "videos_youtube_id_uindex") @db.VarChar(20)
+  created_at DateTime @default(now()) @db.DateTime(0)
+  users      users    @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "videos_users_id_fk")
+
+  @@index([created_by], map: "videos_users_id_fk")
 }

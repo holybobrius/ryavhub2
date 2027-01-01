@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Typography } from "@/shared/ui/Typography";
 import { IconPlus } from "@/shared/ui/icons";
-import { StatCard } from "./StatCard";
+import { StatCard } from "@/shared/ui/StatCard";
 import { AddQuoteTrigger } from "@/features/quotes/ui/AddQuoteTrigger";
 
 const formatCount = (value: number) =>
@@ -14,7 +14,7 @@ interface QuotesHeroProps {
 
 export const QuotesHero = ({ quotesCount, rankingsCount }: QuotesHeroProps) => {
   return (
-    <section className="relative aspect-[1800/562] overflow-hidden rounded-lg">
+    <section className="relative aspect-[3/1] overflow-hidden rounded-lg">
       <Image
         src="/quotes_bg.webp"
         alt=""
@@ -39,7 +39,6 @@ export const QuotesHero = ({ quotesCount, rankingsCount }: QuotesHeroProps) => {
 
           <Typography.Body
             size="lg"
-            color="tertiary"
             className="ml-space-xl inline-block pb-inset-sm align-bottom"
           >
             Годы разговоров в одном месте.

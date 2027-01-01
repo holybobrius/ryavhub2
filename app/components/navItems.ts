@@ -8,6 +8,6 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/quotes", label: "Цитаты" },
   { href: "/timeline", label: "Таймлайн" },
   { href: "/saves", label: "Сейвы" },
-  { href: "/video", label: "Видео" },
+  { href: "/videos", label: "Видео" },
   { href: "/cringepg", label: "КринжПГ" },
 ];

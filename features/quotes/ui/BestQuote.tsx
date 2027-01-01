@@ -12,7 +12,7 @@ interface BestQuoteProps {
 }
 
 const CHEVRON_INSET =
-  "calc((var(--ryav-grid-margin-desktop-xl) + var(--ryav-button-icon-only-md-size)) / -2)";
+  "calc((var(--page-margin) + var(--ryav-button-icon-only-md-size)) / -2)";
 
 export const BestQuote = ({ quotes, className }: BestQuoteProps) => {
   const [activeId, setActiveId] = useState<number | null>(null);

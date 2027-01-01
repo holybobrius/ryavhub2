@@ -16,6 +16,15 @@
   --ryav-z-popover: 200;
 }
 
+:root {
+  --page-margin: var(--ryav-grid-margin-mobile);
+  @variant tablet      { --page-margin: var(--ryav-grid-margin-tablet); }
+  @variant laptop      { --page-margin: var(--ryav-grid-margin-laptop); }
+  @variant desktop     { --page-margin: var(--ryav-grid-margin-desktop); }
+  @variant desktop-xl  { --page-margin: var(--ryav-grid-margin-desktop-xl); }
+  @variant desktop-2xl { --page-margin: var(--ryav-grid-margin-desktop-2xl); }
+}
+
 @theme {
   --font-heading: var(--font-geologica), system-ui, sans-serif;
   --font-body:
@@ -76,7 +85,7 @@
   --spacing-inset-2xl: var(--spacing-40);
   --spacing-inset-3xl: var(--spacing-48);
 
-  --spacing-page-margin: var(--ryav-grid-margin-desktop-xl);
+  --spacing-page-margin: var(--page-margin);
   --spacing-layout-block: var(--ryav-layout-block-gap);
   --spacing-author-block: var(--ryav-author-block-gap-2);
   --spacing-author-block-info: var(--ryav-author-block-info-gap);
@@ -98,6 +107,12 @@
   --border-width-leaderboard-card: var(--ryav-leaderboard-card-border-width);
 
   --spacing-carousel-track: var(--ryav-carousel-progress-track-height);
+
+  --breakpoint-tablet: 760px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+  --breakpoint-desktop-xl: 1440px;
+  --breakpoint-desktop-2xl: 1920px;
 }
 
 /* Несколько размеров одного рода на элементе (padding X+Y, или gap и padding)
