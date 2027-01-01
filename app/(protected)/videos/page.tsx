@@ -19,7 +19,10 @@ export default async function VideoPage() {
         <VideosHero videoCount={videos.length} channelCount={channels.length} />
         <VideoList videos={videos} users={users} />
         <AddChannelModalProvider>
-          <ChannelsList channels={channels} users={users} />
+          <ChannelsList
+            channels={channels.filter((channel) => channel !== null)}
+            users={users}
+          />
         </AddChannelModalProvider>
         <ManageVideoModal users={users} />
       </VideoModalProvider>
