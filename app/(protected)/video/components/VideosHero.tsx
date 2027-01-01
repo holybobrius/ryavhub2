@@ -32,10 +32,10 @@ export const VideosHero = ({ videoCount, channelCount }: VideosHeroProps) => {
       <div className="relative flex h-full justify-between p-[3.3333%]">
         <div className="flex flex-col gap-space-xl">
           <Typography.Display
-            size="lg"
+            size="sm"
             as="h1"
             color="heading"
-            className="inline uppercase"
+            className="uppercase laptop:text-display-md desktop-2xl:text-display-lg desktop-2xl:tracking-display-lg"
           >
             Наши видео
             <br />и каналы

@@ -38,7 +38,7 @@ export const SavePageStatistics: FC<SavePageStatisticsProps> = ({ save }) => {
             </Typography.Heading>
             <ExpandableSection
               visibleCount={6}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md"
+              className="grid grid-cols-1 tablet:grid-cols-2 laptop:grid-cols-3 gap-space-md"
               items={saveUserAwards.map((item) => {
                 const award = save.statistics?.userAwards.find(
                   (award) => award.awardKey === item.key,
