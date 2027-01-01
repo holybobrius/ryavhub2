@@ -23,6 +23,8 @@ import {
   suSmileySad,
   suCameraOff,
   suLinkExternal,
+  suArrowSwitchHorizontal,
+  suUserProfile03,
 } from "stratis-ui-icons";
 import { makeIcon } from "./makeIcon";
 
@@ -52,5 +54,7 @@ export const IconImage = makeIcon(suImage03.data);
 export const IconSmileySad = makeIcon(suSmileySad.data);
 export const IconCameraOff = makeIcon(suCameraOff.data);
 export const IconLinkExternal = makeIcon(suLinkExternal.data);
+export const IconArrowSwitchHorizontal = makeIcon(suArrowSwitchHorizontal.data);
+export const IconUserProfile = makeIcon(suUserProfile03.data);
 export { Icon, type IconProps } from "../Icon/Icon";
 export { makeIcon, type IconComponentProps } from "./makeIcon";

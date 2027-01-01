@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import { Typography } from "@/shared/ui/Typography";
 import { StatCard } from "@/shared/ui/StatCard";
 import { Button } from "@/shared/ui/Button";
 import { IconPlus } from "@/shared/ui/icons";
+import { useManageVideoModal } from "@/features/videos/lib/ManageVideoModalProvider";
 
 const formatCount = (value: number) =>
   new Intl.NumberFormat("ru-RU").format(value);
@@ -13,8 +16,10 @@ interface VideosHeroProps {
 }
 
 export const VideosHero = ({ videoCount, channelCount }: VideosHeroProps) => {
+  const { openAddModal } = useManageVideoModal();
+
   return (
-    <section className="relative aspect-[3/1] overflow-hidden rounded-lg mb-[92px]">
+    <section className="relative aspect-3/1 overflow-hidden rounded-lg mb-[92px]">
       <Image
         src="/video_bg.webp"
         alt=""
@@ -41,6 +46,7 @@ export const VideosHero = ({ videoCount, channelCount }: VideosHeroProps) => {
             tone="secondary"
             rightIcon={<IconPlus />}
             className="w-fit"
+            onClick={openAddModal}
           >
             Добавить видео
           </Button>

@@ -11,7 +11,15 @@ export interface Channel {
   };
 }
 
-export type AddChannelValues = {
-  userId: number;
-  youtubeId: string;
-};
+export interface Video {
+  id: string;
+  name: string;
+  thumbnailUrl: string;
+  publishedAt: string;
+  url: string;
+  user: {
+    id: number;
+    name: string;
+    avatarUrl: string;
+  };
+}

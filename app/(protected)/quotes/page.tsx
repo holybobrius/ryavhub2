@@ -58,7 +58,7 @@ export default async function QuotesPage() {
           />
         </section>
 
-        <section className="mt-[184px] flex flex-col gap-space-3xl">
+        <section className="mt-layout-block flex flex-col gap-space-3xl">
           <Typography.Heading size="xl" as="h2" color="heading">
             Все цитаты
           </Typography.Heading>
