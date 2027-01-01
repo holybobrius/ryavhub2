@@ -17,7 +17,7 @@ export const getVideosList = async (): Promise<Video[]> => {
         url: `https://www.youtube.com/watch?v=${video.youtube_id}`,
         name:
           videosInfo.find((info) => info.id === video.youtube_id.toString())
-            ?.name ?? "asd",
+            ?.name ?? video.title,
         thumbnailUrl:
           videosInfo.find((info) => info.id === video.youtube_id.toString())
             ?.thumbnailUrl ?? "",

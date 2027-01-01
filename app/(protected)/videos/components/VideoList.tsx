@@ -60,12 +60,10 @@ export const VideoList: FC<VideoListProps> = ({ videos, users }) => {
           <Dropdown
             menu={[
               {
-                key: "newest",
                 label: "Новые",
                 onClick: () => handleSortChange("newest"),
               },
               {
-                key: "oldest",
                 label: "Старые",
                 onClick: () => handleSortChange("oldest"),
               },

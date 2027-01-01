@@ -34,7 +34,7 @@ export const addChannel = async (body: AddChannelValues) => {
     throw error;
   }
 
-  revalidatePath("/video");
+  revalidatePath("/videos");
 
   return { ok: true };
 };

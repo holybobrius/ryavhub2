@@ -3,15 +3,17 @@ import { Channel } from "../model/model";
 import { getUserById } from "@/features/users/getUsersList";
 import { getChannelInfo } from "./getChannelInfo";
 
-export const getChannelsList = async (): Promise<Channel[]> => {
+export const getChannelsList = async (): Promise<(Channel | null)[]> => {
   const channels = await db.channels.findMany({});
 
-  return Promise.all(
+  const result = await Promise.all(
     channels.map(async (channel) => {
       const user = await getUserById(Number(channel.user_id));
-      const { avatarUrl, userName, channelUrl, title } = await getChannelInfo(
-        channel.youtube_id,
-      );
+      const channelInfo = await getChannelInfo(channel.youtube_id);
+
+      if (!channelInfo) return null;
+
+      const { avatarUrl, userName, channelUrl, title } = channelInfo;
 
       return {
         id: channel.id.toString(),
@@ -27,4 +29,6 @@ export const getChannelsList = async (): Promise<Channel[]> => {
       };
     }),
   );
+
+  return result.filter((channel) => channel !== null);
 };

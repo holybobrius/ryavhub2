@@ -16,6 +16,8 @@ export const getVideosInfo = async (
     key: process.env.GOOGLE_API_KEY ?? "",
   });
 
+  if (videoIds.length === 0) return [];
+
   const res = await fetch(
     `https://www.googleapis.com/youtube/v3/videos?${params}`,
     { next: { revalidate: 3600 } },
@@ -29,13 +31,15 @@ export const getVideosInfo = async (
       id: string;
       snippet: {
         title: string;
-        thumbnails: { maxres: { url: string } };
+        thumbnails: { maxres?: { url: string }; standard: { url: string } };
         publishedAt: string;
       };
     }) => ({
       id: item.id,
       name: item.snippet.title,
-      thumbnailUrl: item.snippet.thumbnails.maxres.url,
+      thumbnailUrl:
+        item.snippet.thumbnails.maxres?.url ??
+        item.snippet.thumbnails.standard.url,
       publishedAt: item.snippet.publishedAt,
     }),
   );

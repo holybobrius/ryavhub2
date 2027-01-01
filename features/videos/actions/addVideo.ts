@@ -35,7 +35,7 @@ export const addVideo = async (body: ManageVideoValues) => {
     throw error;
   }
 
-  revalidatePath("/video");
+  revalidatePath("/videos");
 
   return { ok: true };
 };

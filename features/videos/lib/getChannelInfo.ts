@@ -5,12 +5,14 @@ export const getChannelInfo = async (
   userName: string;
   channelUrl: string;
   title: string;
-}> => {
+} | null> => {
   const response = await fetch(
     `https://www.googleapis.com/youtube/v3/channels?part=snippet&id=${youtubeId}&key=${process.env.GOOGLE_API_KEY}`,
   );
 
   const data = await response.json();
+
+  if (data.items.length === 0) return null;
 
   return {
     title: data.items[0].snippet.title,

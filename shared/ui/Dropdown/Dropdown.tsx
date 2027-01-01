@@ -10,7 +10,6 @@ import "../Select/select.css";
 import "./dropdown.css";
 
 export interface DropdownItem {
-  key: string;
   label: string;
   icon?: ReactNode;
   onClick?: () => void;
